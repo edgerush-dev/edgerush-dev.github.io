@@ -149,8 +149,8 @@
 
   <section class="wrap" aria-labelledby="for">
     <h2 id="for">What we are working towards</h2>
-    <p class="intro">These are project goals. The proxy, rate limiting, the control plane
-      and the operator work today; the rate-limiting service deployed in a cluster is next.</p>
+    <p class="intro">These are project goals. The proxy, rate limiting, authentication, the
+      control plane and the operator work today; what is still missing is listed below.</p>
     <div class="grid">
       <div class="card">
         <h3>One data plane for Ingress and Gateway API</h3>
@@ -204,30 +204,36 @@
   <section class="wrap" aria-labelledby="works">
     <h2 id="works">What works today</h2>
     <ul class="works">
-      <li><strong>Protocols:</strong> HTTP/1.1, HTTP/2, HTTP/3, gRPC, WebSocket</li>
+      <li><strong>Protocols:</strong> HTTP/1.1, HTTP/2, HTTP/3, gRPC, grpc-web, WebSocket</li>
       <li><strong>L4:</strong> TCP, TLS passthrough, UDP, PROXY protocol</li>
       <li><strong>TLS</strong> on BoringSSL, mTLS to clients and backends</li>
       <li><strong>Routing:</strong> Gateway API matching, redirects, rewrites, mirrors</li>
-      <li><strong>Backends:</strong> load balancing, health checks, timeouts, retries</li>
-      <li><strong>Rate limiting:</strong> token bucket, fixed or rolling window</li>
+      <li><strong>Responses:</strong> CORS, zstd and gzip compression</li>
+      <li><strong>Authentication:</strong> JWT, API keys, basic, client certificates,
+        external services</li>
+      <li><strong>Backends:</strong> load balancing, sticky sessions, health checks, timeouts,
+        retries</li>
+      <li><strong>Rate limiting:</strong> token bucket, fixed or rolling window; per pod or
+        across the cluster</li>
       <li><strong>Kubernetes:</strong> Ingress and Gateway API from one data plane</li>
       <li><strong>Operator:</strong> two resources make a working gateway</li>
-      <li><strong>Conformance:</strong> Gateway API core tests pass for HTTP, gRPC, TLS, TCP</li>
+      <li><strong>Conformance:</strong> Gateway API core tests pass for HTTP, gRPC, TLS, TCP,
+        UDP</li>
       <li><strong>Operations:</strong> Prometheus metrics, JSON access logs, graceful drain</li>
       <li><strong>Tools:</strong> <code>explain</code> and <code>test</code> check
         configs offline</li>
     </ul>
-    <p class="notyet">Still to come: published images, rate limiting across a cluster's pods
-      in Kubernetes, authentication, CORS.</p>
+    <p class="notyet">Still to come: published images, tracing, IP allow and deny lists,
+      body-size limits.</p>
   </section>
 
   <section class="wrap" aria-labelledby="ratelimiting">
     <h2 id="ratelimiting">Rate limiting, one mode per data plane</h2>
-    <p class="intro">Limits are named on route rules and keyed by the client's address,
-      each a token bucket, a fixed window or an exact rolling window. A request under
-      several limits is decided under all of them at once, and a dry run counts without
-      refusing. How limits are enforced is a choice made once for each data
-      plane.</p>
+    <p class="intro">Limits are named on route rules and keyed by the client's address or
+      by who it authenticated as, each a token bucket, a fixed window or an exact rolling
+      window. A request under several limits is decided under all of them at once, and a dry
+      run counts without refusing. How limits are enforced is a choice made once for each
+      data plane.</p>
     <div class="grid">
       <div class="card">
         <h3>Off, by default</h3>
